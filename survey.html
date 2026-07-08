@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Karigaar Circle — Artisan Intake Survey</title>
+<meta name="description" content="Answer a few short questions about your craft and circumstances, and find out which government micro-credit and welfare schemes you're likely to qualify for." />
+<link rel="icon" href="assets/favicon.png" type="image/png" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#EAF5FB;
+    --paper:#FFFFFF;
+    --ink:#1F4E63;
+    --ink-soft:#3E6E82;
+    --terracotta:#3D82A4;
+    --terracotta-deep:#296780;
+    --gold:#C97ED6;
+    --line:#CFE6F1;
+    --good:#3E8F82;
+    --lavender:#C7C6F3;
+    --lavender-deep:#8D8AD9;
+    --orchid:#ECC3F2;
+    --orchid-deep:#C97ED6;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:'Work Sans','Noto Sans Devanagari',sans-serif;
+    background:var(--cream);
+    color:var(--ink);
+    background-image: radial-gradient(circle at 1px 1px, rgba(31,78,99,0.06) 1px, transparent 0);
+    background-size: 18px 18px;
+  }
+  [lang-hi]{ font-family:'Noto Sans Devanagari','Work Sans',sans-serif; }
+  .wrap{ max-width:1080px; margin:0 auto; padding:28px 20px 80px; }
+  header.top{
+    display:flex; align-items:baseline; justify-content:space-between; gap:16px;
+    border-bottom:2px solid var(--ink); padding-bottom:14px; margin-bottom:28px; flex-wrap:wrap;
+  }
+  .brand-logo{ height:64px; width:auto; display:block; }
+  .top-right{ display:flex; align-items:center; gap:16px; flex-wrap:wrap; }
+  .top-note{ font-size:12.5px; color:var(--ink-soft); max-width:300px; text-align:right; line-height:1.5; }
+
+  .lang-toggle{
+    display:inline-flex; border:1.5px solid var(--ink); border-radius:20px; overflow:hidden; flex-shrink:0;
+  }
+  .lang-toggle button{
+    border:none; background:transparent; padding:7px 16px; font-size:13px; font-weight:600;
+    color:var(--ink); cursor:pointer; border-radius:0; font-family:'Work Sans','Noto Sans Devanagari',sans-serif;
+  }
+  .lang-toggle button.active{ background:var(--ink); color:#fff; }
+  .lang-toggle button:focus-visible{ outline:2.5px solid var(--gold); outline-offset:-2px; }
+
+  .title-block{margin-bottom:30px;}
+  h1{ font-family:'Fraunces',serif; font-weight:600; font-size:clamp(28px,4vw,42px); line-height:1.15; margin:0 0 10px; }
+  h1 em{font-style:italic;color:var(--terracotta);}
+  .sub{ font-size:16px; color:var(--ink-soft); max-width:620px; line-height:1.55; }
+
+  .grid{ display:grid; grid-template-columns: 1.4fr 1fr; gap:36px; align-items:start; }
+  @media (max-width:860px){ .grid{grid-template-columns:1fr;} .card-panel{order:-1;} }
+
+  .thread{ display:flex; align-items:center; gap:0; margin-bottom:26px; user-select:none; }
+  .thread .seg{ flex:1; height:2px; background:var(--line); position:relative; }
+  .thread .seg.done{background:var(--terracotta);}
+  .thread .dot{
+    width:26px;height:26px; border-radius:50%; border:2px solid var(--line); background:var(--paper);
+    display:flex;align-items:center;justify-content:center; font-size:12px;font-weight:700;color:var(--ink-soft);
+    flex-shrink:0; transition:all .25s ease;
+  }
+  .thread .dot.active{ border-color:var(--terracotta); color:var(--paper); background:var(--terracotta); transform:scale(1.12); }
+  .thread .dot.complete{ border-color:var(--good); background:var(--good); color:var(--paper); }
+  .step-label{ text-align:center; font-size:11.5px; letter-spacing:0.06em; text-transform:uppercase; color:var(--ink-soft); margin-bottom:22px; }
+
+  .panel{ background:var(--paper); border:1px solid var(--line); border-radius:2px; padding:32px 32px 28px; box-shadow: 0 1px 0 var(--line); position:relative; }
+  .panel::before{ content:""; position:absolute; inset:8px; border:1px dashed var(--line); pointer-events:none; border-radius:2px; }
+  .panel-inner{position:relative;}
+
+  fieldset{border:none;margin:0;padding:0;}
+  legend{ font-family:'Fraunces',serif; font-weight:600; font-size:21px; color:var(--ink); margin-bottom:6px; }
+  .field-hint{ font-size:13.5px; color:var(--ink-soft); margin-bottom:20px; }
+  label.q{ display:block; font-size:14px; font-weight:600; color:var(--ink); margin:18px 0 8px; }
+  input[type=text], input[type=tel], input[type=number], select{
+    width:100%; padding:11px 13px; font-size:15px; font-family:inherit;
+    border:1.5px solid var(--line); border-radius:3px; background:#fff; color:var(--ink); outline:none; transition:border-color .15s;
+  }
+  input:focus, select:focus{border-color:var(--terracotta);}
+  .row2{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+  @media (max-width:520px){.row2{grid-template-columns:1fr;}}
+
+  .choice-grid{ display:flex; flex-wrap:wrap; gap:9px; margin-top:4px; }
+  .choice{
+    border:1.5px solid var(--line); background:#fff; padding:9px 14px; border-radius:20px; font-size:13.5px;
+    cursor:pointer; color:var(--ink-soft); transition:all .15s; user-select:none;
+  }
+  .choice:hover{border-color:var(--terracotta);}
+  .choice.selected{ background:var(--ink); border-color:var(--ink); color:#fff; font-weight:600; }
+  .choice.selected.terra{background:var(--terracotta);border-color:var(--terracotta);}
+
+  .nav-row{ display:flex; justify-content:space-between; align-items:center; margin-top:30px; gap:12px; }
+  button{
+    font-family:inherit; font-size:14.5px; font-weight:600; padding:12px 22px; border-radius:3px;
+    border:1.5px solid var(--ink); background:transparent; color:var(--ink); cursor:pointer; transition:all .15s;
+  }
+  button.primary{ background:var(--terracotta); border-color:var(--terracotta); color:#fff; }
+  button.primary:hover{background:var(--terracotta-deep);border-color:var(--terracotta-deep);}
+  button.ghost:hover{background:rgba(31,78,99,0.06);}
+  button:disabled{opacity:0.35; cursor:not-allowed;}
+  button:focus-visible, .choice:focus-visible{ outline:2.5px solid var(--gold); outline-offset:2px; }
+
+  .card-panel{ position:sticky; top:20px; }
+  .id-card{
+    background: linear-gradient(155deg, var(--ink) 0%, #123244 100%); color:#F2FBFF; border-radius:10px;
+    padding:22px 22px 20px; position:relative; overflow:hidden; box-shadow: 0 14px 30px rgba(31,78,99,0.28);
+  }
+  .id-card::after{ content:""; position:absolute; top:-40px; right:-40px; width:160px;height:160px; border-radius:50%;
+    background:radial-gradient(circle, rgba(201,126,214,0.35), transparent 70%); }
+  .id-top{ display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:18px; }
+  .id-eyebrow{ font-size:10.5px; letter-spacing:0.12em; text-transform:uppercase; color:var(--gold); font-weight:600; }
+  .id-org{font-family:'Fraunces',serif; font-size:17px; font-weight:600; margin-top:2px;}
+  .id-status{ font-size:10px; border:1px solid rgba(255,255,255,0.35); padding:3px 8px; border-radius:20px; color:rgba(255,255,255,0.85); }
+  .id-photo{ width:100%; height:2px; background:repeating-linear-gradient(90deg, rgba(255,255,255,0.35) 0 6px, transparent 6px 12px); margin:14px 0 16px; }
+  .id-field{margin-bottom:11px;}
+  .id-field .k{font-size:10px; letter-spacing:0.06em; text-transform:uppercase; color:rgba(242,251,255,0.6);}
+  .id-field .v{font-size:15px; font-weight:600; color:var(--paper); min-height:19px;}
+  .id-field .v.placeholder{color:rgba(242,251,255,0.4); font-weight:400; font-style:italic;}
+  .id-footer{ margin-top:16px; padding-top:12px; border-top:1px dashed rgba(255,255,255,0.25); font-size:10.5px; color:rgba(242,251,255,0.6); display:flex; justify-content:space-between; }
+  .card-caption{ font-size:12.5px; color:var(--ink-soft); text-align:center; margin-top:12px; line-height:1.5; }
+
+  .result-hero{ text-align:center; padding:6px 0 20px; }
+  .result-hero .big{ font-family:'Fraunces',serif; font-size:26px; font-weight:600; margin-bottom:6px; }
+  .scheme-card{ border:1.5px solid var(--line); border-left:5px solid var(--terracotta); background:#fff; border-radius:3px; padding:16px 18px; margin-bottom:14px; }
+  .scheme-card.secondary{border-left-color:var(--gold);}
+  .scheme-card h3{ font-family:'Fraunces',serif; margin:0 0 6px; font-size:18px; color:var(--ink); display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  .fit-tag{ font-size:10.5px; background:var(--terracotta); color:#fff; padding:2px 8px; border-radius:20px; font-weight:700; letter-spacing:0.03em; }
+  .scheme-card.secondary .fit-tag{background:var(--gold);}
+  .scheme-card p{font-size:14px; color:var(--ink-soft); margin:0 0 8px; line-height:1.6;}
+  .scheme-card a{font-size:13px; color:var(--ink); font-weight:600;}
+  .disclaimer-box{ background:var(--cream); border:1px solid var(--line); border-radius:3px; padding:14px 16px; font-size:12.5px; color:var(--ink-soft); line-height:1.6; margin-top:22px; }
+  .submit-note{ text-align:center; font-size:13.5px; color:var(--ink-soft); margin-top:18px; }
+  .checkmark{ width:52px;height:52px;border-radius:50%; background:var(--good); color:#fff; display:flex;align-items:center;justify-content:center; font-size:26px; margin:0 auto 14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <a href="index.html" aria-label="Back to Karigaar Circle home"><img class="brand-logo" src="assets/logo-full.png" alt="Karigaar Circle"></a>
+    <div class="top-right">
+      <div class="top-note" id="topNote"></div>
+      <div class="lang-toggle" role="group" aria-label="Language">
+        <button type="button" id="langEnBtn">English</button>
+        <button type="button" id="langHiBtn">हिंदी</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="title-block">
+    <h1 id="titleH1"></h1>
+    <p class="sub" id="titleSub"></p>
+  </div>
+
+  <div class="grid">
+    <div class="panel">
+      <div class="panel-inner">
+
+        <div class="thread" id="thread"></div>
+        <div class="step-label" id="stepLabel"></div>
+
+        <form id="surveyForm" novalidate>
+
+          <!-- STEP 1 -->
+          <fieldset data-step="1">
+            <legend id="legend1"></legend>
+            <p class="field-hint" id="hint1"></p>
+
+            <label class="q" id="labelName" for="name"></label>
+            <input type="text" id="name" name="name" autocomplete="name">
+
+            <div class="row2">
+              <div>
+                <label class="q" id="labelAge" for="age"></label>
+                <input type="number" id="age" name="age" min="14" max="100">
+              </div>
+              <div>
+                <label class="q" id="labelPhone" for="phone"></label>
+                <input type="tel" id="phone" name="phone" autocomplete="tel">
+              </div>
+            </div>
+
+            <div class="row2">
+              <div>
+                <label class="q" id="labelDistrict" for="district"></label>
+                <input type="text" id="district" name="district">
+              </div>
+              <div>
+                <label class="q" id="labelState" for="state"></label>
+                <input type="text" id="state" name="state">
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- STEP 2 -->
+          <fieldset data-step="2" hidden>
+            <legend id="legend2"></legend>
+            <p class="field-hint" id="hint2"></p>
+
+            <label class="q" id="labelCraft" for="craft"></label>
+            <select id="craft" name="craft"></select>
+
+            <label class="q" id="labelExperience"></label>
+            <div class="choice-grid" data-group="experience"></div>
+
+            <label class="q" id="labelActive"></label>
+            <div class="choice-grid" data-group="active"></div>
+          </fieldset>
+
+          <!-- STEP 3 -->
+          <fieldset data-step="3" hidden>
+            <legend id="legend3"></legend>
+            <p class="field-hint" id="hint3"></p>
+
+            <label class="q" id="labelChallenges"></label>
+            <div class="choice-grid" data-group="challenges" data-multi="true"></div>
+
+            <label class="q" id="labelNeed"></label>
+            <div class="choice-grid" data-group="need"></div>
+          </fieldset>
+
+          <!-- STEP 4 -->
+          <fieldset data-step="4" hidden>
+            <legend id="legend4"></legend>
+            <p class="field-hint" id="hint4"></p>
+
+            <label class="q" id="labelCategory"></label>
+            <div class="choice-grid" data-group="category"></div>
+
+            <label class="q" id="labelGender"></label>
+            <div class="choice-grid" data-group="gender"></div>
+
+            <label class="q" id="labelDocs"></label>
+            <div class="choice-grid" data-group="docs" data-multi="true"></div>
+
+            <label class="q" id="labelPriorLoan"></label>
+            <div class="choice-grid" data-group="prior_loan"></div>
+          </fieldset>
+
+          <!-- STEP 5 -->
+          <fieldset data-step="5" hidden>
+            <legend id="legend5"></legend>
+            <p class="field-hint" id="hint5"></p>
+
+            <label class="q" id="labelAmount"></label>
+            <div class="choice-grid" data-group="amount"></div>
+
+            <label class="q" id="labelNotes" for="notes"></label>
+            <input type="text" id="notes" name="notes">
+          </fieldset>
+
+          <!-- RESULTS -->
+          <div data-step="6" hidden id="resultsStep">
+            <div class="result-hero">
+              <div class="checkmark">✓</div>
+              <div class="big" id="resultName"></div>
+              <p class="sub" id="resultSub" style="margin:0 auto;"></p>
+            </div>
+            <div id="schemeResults"></div>
+            <div class="disclaimer-box" id="disclaimerBox"></div>
+            <div style="text-align:center; margin-top:22px;">
+              <button type="button" class="primary" id="emailResultsBtn"></button>
+            </div>
+          </div>
+
+        </form>
+
+        <div class="nav-row" id="navRow">
+          <button type="button" class="ghost" id="backBtn"></button>
+          <button type="button" class="primary" id="nextBtn"></button>
+        </div>
+        <p class="submit-note" id="submitNote" hidden></p>
+      </div>
+    </div>
+
+    <!-- CARD PANEL -->
+    <div class="card-panel">
+      <div class="id-card">
+        <div class="id-top">
+          <div>
+            <div class="id-eyebrow" id="cardEyebrow"></div>
+            <div class="id-org" id="cardOrg"></div>
+          </div>
+          <div class="id-status" id="cardStatus"></div>
+        </div>
+        <div class="id-photo"></div>
+        <div class="id-field">
+          <div class="k" id="kName"></div>
+          <div class="v placeholder" id="cName">—</div>
+        </div>
+        <div class="id-field">
+          <div class="k" id="kCraft"></div>
+          <div class="v placeholder" id="cCraft">—</div>
+        </div>
+        <div class="id-field">
+          <div class="k" id="kLoc"></div>
+          <div class="v placeholder" id="cLoc">—</div>
+        </div>
+        <div class="id-field">
+          <div class="k" id="kAmount"></div>
+          <div class="v placeholder" id="cAmount">—</div>
+        </div>
+        <div class="id-footer">
+          <span id="cardRefLabel"></span>
+          <span id="cardDate"></span>
+        </div>
+      </div>
+      <p class="card-caption" id="cardCaption"></p>
+    </div>
+
+  </div>
+</div>
+
+<script>
+(function(){
+
+  // ---------- i18n dictionary ----------
+  const T = {
+    en: {
+      topNote: "This form helps us understand your craft and circumstances so we can point you to the right government scheme — free of cost.",
+      h1_pre: "Tell us about your ", h1_em: "craft", h1_post: ".",
+      sub: "Five short steps. No document uploads needed right now — just answer honestly, and we'll tell you which schemes you're likely to qualify for and what to bring when you visit us or a Common Service Centre.",
+      stepNames: ["Who you are","Your craft","What's changed","About you","Funding need","Your matches"],
+      stepOf: (i)=>`Step ${i} of 5 — ${T.en.stepNames[i-1]}`,
+      resultStepLabel: "Your recommended schemes",
+
+      legend1:"Who are you?", hint1:"So we know how to reach you and route you to the right regional office.",
+      labelName:"Full name", phName:"e.g. Radha Devi",
+      labelAge:"Age", phAge:"e.g. 34",
+      labelPhone:"Phone number", phPhone:"10-digit mobile",
+      labelDistrict:"Village / town / city", phDistrict:"e.g. Bishnupur",
+      labelState:"State", phState:"e.g. West Bengal",
+
+      legend2:"Your craft", hint2:"This is the single biggest factor in which scheme fits you.",
+      labelCraft:"What is your craft or trade?",
+      labelExperience:"How many years have you practised this craft?",
+      labelActive:"Are you currently able to practise your craft?",
+
+      legend3:"What's changed", hint3:"Select all that apply. This helps us understand what kind of support you need most.",
+      labelChallenges:"Which of these have affected you? (select all that apply)",
+      labelNeed:"What would help you most right now?",
+
+      legend4:"A little more about you", hint4:"Government schemes use these details to decide eligibility and subsidy — we ask only what's needed for that.",
+      labelCategory:"Category",
+      labelGender:"Gender",
+      labelDocs:"Do you already have these? (select all that apply)",
+      labelPriorLoan:"Have you taken a government business loan/subsidy in the last 5 years (PMEGP, Mudra, PM SVANidhi, etc.)?",
+
+      legend5:"Funding need", hint5:"A rough figure is fine — this only shapes which scheme tier we suggest first.",
+      labelAmount:"How much support do you think you need?",
+      labelNotes:"Anything else you'd like us to know?", phNotes:"Optional — a sentence is enough",
+
+      backBtn:"Back", continueBtn:"Continue", seeMatches:"See my matches",
+      alertMsg:"Please answer everything on this step before continuing — it helps us match you accurately.",
+      submitNote:"Nothing is sent until you press the button below — it opens your email app with everything filled in, ready to send to Karigaar Circle.",
+      emailResultsBtn:"Email My Results to Karigaar Circle",
+
+      resultNamePrefix:"Nice to meet you,",
+      resultSub:"Based on what you've shared, here's where we'd start:",
+      disclaimer:"This is an initial guide, not a final eligibility decision — the schemes above are run by the Government of India and final approval depends on the concerned bank or department. Someone from Karigaar Circle will follow up with you to confirm details and help with the paperwork.",
+
+      cardEyebrow:"Karigaar Circle", cardOrg:"Artisan Profile",
+      cardStatusProgress:"In progress", cardStatusMatched:"Matched",
+      kName:"Name", kCraft:"Craft", kLoc:"Location", kAmount:"Funding sought",
+      cardRefLabel:"Reference generated locally",
+      cardCaption:"This preview mirrors the kind of ID card issued under government artisan schemes (like the PEHCHAN card) — it fills in as you go.",
+
+      craftPlaceholder:"Select your craft",
+      crafts:[
+        "Carpenter / Woodworker","Blacksmith / Toolmaker","Potter","Weaver / Handloom","Cobbler / Leatherworker",
+        "Goldsmith / Jeweller","Sculptor / Stone carver","Mason","Tailor / Embroiderer","Basket / Mat / Broom maker",
+        "Toy maker (wood/clay)","Garland maker","Boat maker","Fishing net maker","Painter / Folk artist","Other craft not listed"
+      ],
+      experience:["Just starting","1–5 years","5–15 years","15+ years / inherited from family"],
+      active:["Yes, working regularly","Working, but far less than before","Not currently — stopped due to circumstances"],
+      challenges:["Lost my stall / workspace to displacement","Lost or need tools / equipment","No working capital for raw material","Never had formal skill training","No steady market / buyers","None of these — just exploring options"],
+      need:["Tools / equipment grant","Small working-capital loan","Funding to set up a proper workshop/unit","Training + market access"],
+      category:["General","SC / ST","OBC","Minority","Person with disability","Ex-servicemen"],
+      gender:["Woman","Man","Prefer another term"],
+      docs:["Aadhaar card","Bank account","PEHCHAN / Artisan ID card"],
+      prior_loan:["No","Yes","Not sure"],
+      amount:["Under ₹50,000","₹50,000 – ₹2 lakh","₹2 lakh – ₹5 lakh","₹5 lakh – ₹10 lakh","Above ₹10 lakh"],
+
+      schemes:{
+        pehchanFirst:{title:"Start with a PEHCHAN Artisan ID Card", tag:"Do this first",
+          body:"You don't yet have a PEHCHAN card, and several other schemes ask for it. It's free, Aadhaar-linked, and is your official proof as a craftsperson — we can help you register at your nearest Handicraft Service Centre."},
+        vishwakarma:{title:"PM Vishwakarma Yojana", tag:"Strong match",
+          body:"Built specifically for traditional artisans. Offers a ₹15,000 toolkit grant, paid skill training (₹500/day), and a collateral-free loan up to ₹3 lakh in two tranches at 5% interest."},
+        pmegp:{title:"PMEGP (Prime Minister's Employment Generation Programme)", tag:"Strong match",
+          body:"Suited to setting up a proper workshop or small manufacturing/service unit. Government subsidy of 15–35% of project cost, no collateral required up to ₹10 lakh."},
+        mudraStrong:{title:"PM Mudra Yojana", tag:"Strong match",
+          body:"The fastest route to working-capital or equipment loans, from ₹50,000 up to ₹20 lakh, with no collateral. Best for artisans already earning something from their craft who need funds to grow it."},
+        mudraGood:{title:"PM Mudra Yojana", tag:"Good option",
+          body:"The fastest route to working-capital or equipment loans, from ₹50,000 up to ₹20 lakh, with no collateral. Best for artisans already earning something from their craft who need funds to grow it."},
+        standup:{title:"Stand-Up India Scheme", tag:"Worth exploring",
+          body:"For women or SC/ST entrepreneurs ready to set up a larger first-time enterprise — composite loans from ₹10 lakh to ₹1 crore through any scheduled bank branch."},
+        nhdp:{title:"NHDP — Training, Market Access & Artisan Credit Card", tag:"Worth exploring",
+          body:"The Ministry of Textiles runs Guru-Shishya skill training, Urban Haat marketplaces, and an Artisan Credit Card (up to ₹2 lakh working capital) for handicraft artisans."},
+        priorLoanNote:{title:"A quick heads-up", tag:"Please note",
+          body:"You mentioned you've already taken a government scheme loan in the last 5 years. Most schemes above won't allow a second loan in that window — but we can still help you with training, market access, or check which specific scheme you used, since a few allow upgrade loans."},
+        fallback:{title:"Let's talk it through", tag:"Next step",
+          body:"Your answers don't point to one obvious scheme yet — that's alright. Message us and we'll go through your situation directly."}
+      }
+    },
+
+    hi: {
+      topNote: "यह फ़ॉर्म हमें आपके शिल्प और परिस्थितियों को समझने में मदद करता है, ताकि हम आपको सही सरकारी योजना बता सकें — बिल्कुल मुफ़्त।",
+      h1_pre: "अपने ", h1_em: "शिल्प", h1_post: " के बारे में बताइए।",
+      sub: "पाँच छोटे चरण। अभी कोई दस्तावेज़ अपलोड करने की ज़रूरत नहीं — बस ईमानदारी से जवाब दीजिए, और हम बताएंगे कि आप किन योजनाओं के लिए योग्य हो सकते हैं और हमसे या नज़दीकी कॉमन सर्विस सेंटर से मिलते समय क्या लाना है।",
+      stepNames: ["आपका परिचय","आपका शिल्प","क्या बदला है","आपके बारे में","धन की ज़रूरत","आपके विकल्प"],
+      stepOf: (i)=>`चरण ${i} / 5 — ${T.hi.stepNames[i-1]}`,
+      resultStepLabel: "आपके लिए अनुशंसित योजनाएं",
+
+      legend1:"आप कौन हैं?", hint1:"ताकि हम आपसे संपर्क कर सकें और आपको सही क्षेत्रीय कार्यालय तक पहुँचा सकें।",
+      labelName:"पूरा नाम", phName:"उदाहरण: राधा देवी",
+      labelAge:"आयु", phAge:"उदाहरण: 34",
+      labelPhone:"फ़ोन नंबर", phPhone:"10 अंकों का मोबाइल नंबर",
+      labelDistrict:"गाँव / कस्बा / शहर", phDistrict:"उदाहरण: बिष्णुपुर",
+      labelState:"राज्य", phState:"उदाहरण: पश्चिम बंगाल",
+
+      legend2:"आपका शिल्प", hint2:"यह सबसे बड़ा कारक है जो तय करता है कि आपके लिए कौन-सी योजना सही है।",
+      labelCraft:"आपका शिल्प या व्यवसाय क्या है?",
+      labelExperience:"आप कितने वर्षों से यह शिल्प कर रहे हैं?",
+      labelActive:"क्या आप अभी अपना शिल्प कर पा रहे हैं?",
+
+      legend3:"क्या बदला है", hint3:"जो लागू हो सभी चुनें। इससे हमें यह समझने में मदद मिलती है कि आपको किस तरह की सहायता सबसे ज़्यादा चाहिए।",
+      labelChallenges:"इनमें से किसने आपको प्रभावित किया है? (सभी लागू विकल्प चुनें)",
+      labelNeed:"अभी आपकी सबसे ज़्यादा मदद किससे होगी?",
+
+      legend4:"आपके बारे में थोड़ा और", hint4:"सरकारी योजनाएं पात्रता और सब्सिडी तय करने के लिए इन विवरणों का उपयोग करती हैं — हम केवल उतना ही पूछते हैं जितना ज़रूरी है।",
+      labelCategory:"श्रेणी",
+      labelGender:"लिंग",
+      labelDocs:"क्या आपके पास पहले से ये हैं? (सभी लागू विकल्प चुनें)",
+      labelPriorLoan:"क्या आपने पिछले 5 वर्षों में कोई सरकारी व्यवसाय ऋण/सब्सिडी ली है (PMEGP, मुद्रा, पीएम स्वनिधि आदि)?",
+
+      legend5:"धन की ज़रूरत", hint5:"अनुमानित आंकड़ा भी ठीक है — इससे केवल यह तय होता है कि हम पहले कौन-सा योजना स्तर सुझाएं।",
+      labelAmount:"आपको लगता है कि आपको कितनी सहायता चाहिए?",
+      labelNotes:"क्या आप हमें कुछ और बताना चाहेंगे?", phNotes:"वैकल्पिक — एक वाक्य काफी है",
+
+      backBtn:"पीछे", continueBtn:"आगे बढ़ें", seeMatches:"मेरे विकल्प देखें",
+      alertMsg:"कृपया आगे बढ़ने से पहले इस चरण के सभी प्रश्नों के उत्तर दें — इससे हमें आपको सही ढंग से मिलाने में मदद मिलती है।",
+      submitNote:"जब तक आप नीचे दिया बटन नहीं दबाते, कुछ भी नहीं भेजा जाता — यह आपके ईमेल ऐप को सभी जानकारी भरकर खोल देता है, Karigaar Circle को भेजने के लिए तैयार।",
+      emailResultsBtn:"अपने परिणाम Karigaar Circle को ईमेल करें",
+
+      resultNamePrefix:"आपसे मिलकर अच्छा लगा,",
+      resultSub:"आपने जो साझा किया उसके आधार पर, हम यहाँ से शुरुआत करेंगे:",
+      disclaimer:"यह एक शुरुआती मार्गदर्शन है, अंतिम पात्रता निर्णय नहीं — ऊपर दी गई योजनाएं भारत सरकार द्वारा संचालित हैं और अंतिम स्वीकृति संबंधित बैंक या विभाग पर निर्भर करती है। Karigaar Circle की ओर से कोई व्यक्ति विवरण की पुष्टि करने और कागज़ी कार्रवाई में मदद करने के लिए आपसे संपर्क करेगा।",
+
+      cardEyebrow:"Karigaar Circle", cardOrg:"कारीगर प्रोफ़ाइल",
+      cardStatusProgress:"जारी है", cardStatusMatched:"मिलान हुआ",
+      kName:"नाम", kCraft:"शिल्प", kLoc:"स्थान", kAmount:"आवश्यक धनराशि",
+      cardRefLabel:"संदर्भ स्थानीय रूप से बना",
+      cardCaption:"यह पूर्वावलोकन सरकारी कारीगर योजनाओं (जैसे PEHCHAN कार्ड) के तहत जारी पहचान पत्र जैसा दिखता है — यह आपके उत्तर देने के साथ भरता जाता है।",
+
+      craftPlaceholder:"अपना शिल्प चुनें",
+      crafts:[
+        "बढ़ई / लकड़ी का काम","लोहार / औज़ार निर्माता","कुम्हार","बुनकर / हथकरघा","मोची / चमड़े का काम",
+        "सुनार / जौहरी","मूर्तिकार / पत्थर तराशने वाला","राजमिस्त्री","दर्ज़ी / कढ़ाई कार्य","टोकरी / चटाई / झाड़ू बनाने वाला",
+        "खिलौना निर्माता (लकड़ी/मिट्टी)","माला बनाने वाला","नाव बनाने वाला","मछली जाल बनाने वाला","चित्रकार / लोक कलाकार","अन्य शिल्प (सूची में नहीं)"
+      ],
+      experience:["अभी शुरुआत की है","1–5 वर्ष","5–15 वर्ष","15+ वर्ष / पारिवारिक विरासत"],
+      active:["हाँ, नियमित रूप से काम कर रहा/रही हूँ","काम कर रहा/रही हूँ, पर पहले से बहुत कम","अभी नहीं — परिस्थितियों के कारण रुक गया/गई"],
+      challenges:["विस्थापन के कारण अपना स्टॉल / कार्यस्थल खोया","औज़ार/उपकरण खो दिए या ज़रूरत है","कच्चे माल के लिए कार्यशील पूंजी नहीं है","कभी औपचारिक कौशल प्रशिक्षण नहीं मिला","कोई स्थिर बाज़ार / खरीदार नहीं है","इनमें से कोई नहीं — बस जानकारी ले रहा/रही हूँ"],
+      need:["औज़ार / उपकरण अनुदान","छोटा कार्यशील-पूंजी ऋण","एक उचित कार्यशाला/इकाई स्थापित करने हेतु धन","प्रशिक्षण + बाज़ार तक पहुँच"],
+      category:["सामान्य","अनुसूचित जाति / जनजाति","अन्य पिछड़ा वर्ग","अल्पसंख्यक","दिव्यांग","भूतपूर्व सैनिक"],
+      gender:["महिला","पुरुष","अन्य शब्द पसंद करूंगा/करूंगी"],
+      docs:["आधार कार्ड","बैंक खाता","PEHCHAN / कारीगर पहचान पत्र"],
+      prior_loan:["नहीं","हाँ","निश्चित नहीं"],
+      amount:["₹50,000 से कम","₹50,000 – ₹2 लाख","₹2 लाख – ₹5 लाख","₹5 लाख – ₹10 लाख","₹10 लाख से अधिक"],
+
+      schemes:{
+        pehchanFirst:{title:"सबसे पहले PEHCHAN कारीगर पहचान पत्र बनवाएं", tag:"पहले यह करें",
+          body:"आपके पास अभी PEHCHAN कार्ड नहीं है, और कई अन्य योजनाओं में इसकी आवश्यकता होती है। यह मुफ़्त है, आधार से जुड़ा है, और एक कारीगर के रूप में आपका आधिकारिक प्रमाण है — हम आपको नज़दीकी हस्तशिल्प सेवा केंद्र पर पंजीकरण में मदद कर सकते हैं।"},
+        vishwakarma:{title:"पीएम विश्वकर्मा योजना", tag:"मज़बूत विकल्प",
+          body:"यह विशेष रूप से पारंपरिक कारीगरों के लिए बनाई गई है। इसमें ₹15,000 का टूलकिट अनुदान, सवैतनिक कौशल प्रशिक्षण (₹500/दिन), और 5% ब्याज पर दो किस्तों में ₹3 लाख तक का बिना गारंटी ऋण मिलता है।"},
+        pmegp:{title:"PMEGP (प्रधानमंत्री रोज़गार सृजन कार्यक्रम)", tag:"मज़बूत विकल्प",
+          body:"एक उचित कार्यशाला या छोटी विनिर्माण/सेवा इकाई स्थापित करने के लिए उपयुक्त। परियोजना लागत का 15–35% सरकारी सब्सिडी, ₹10 लाख तक बिना गारंटी।"},
+        mudraStrong:{title:"पीएम मुद्रा योजना", tag:"मज़बूत विकल्प",
+          body:"कार्यशील-पूंजी या उपकरण ऋण पाने का सबसे तेज़ तरीका, ₹50,000 से लेकर ₹20 लाख तक, बिना किसी गारंटी के। उन कारीगरों के लिए सबसे उपयुक्त जो पहले से अपने शिल्प से कुछ कमा रहे हैं और इसे बढ़ाना चाहते हैं।"},
+        mudraGood:{title:"पीएम मुद्रा योजना", tag:"अच्छा विकल्प",
+          body:"कार्यशील-पूंजी या उपकरण ऋण पाने का सबसे तेज़ तरीका, ₹50,000 से लेकर ₹20 लाख तक, बिना किसी गारंटी के। उन कारीगरों के लिए सबसे उपयुक्त जो पहले से अपने शिल्प से कुछ कमा रहे हैं और इसे बढ़ाना चाहते हैं।"},
+        standup:{title:"स्टैंड-अप इंडिया योजना", tag:"विचार करने योग्य",
+          body:"महिला या अनुसूचित जाति/जनजाति के उद्यमियों के लिए जो एक बड़ा, पहली बार का उद्यम स्थापित करने के लिए तैयार हैं — किसी भी अनुसूचित बैंक शाखा के माध्यम से ₹10 लाख से ₹1 करोड़ तक का समग्र ऋण।"},
+        nhdp:{title:"NHDP — प्रशिक्षण, बाज़ार पहुँच और कारीगर क्रेडिट कार्ड", tag:"विचार करने योग्य",
+          body:"वस्त्र मंत्रालय हस्तशिल्प कारीगरों के लिए गुरु-शिष्य कौशल प्रशिक्षण, अर्बन हाट बाज़ार, और कारीगर क्रेडिट कार्ड (₹2 लाख तक कार्यशील पूंजी) चलाता है।"},
+        priorLoanNote:{title:"एक ज़रूरी सूचना", tag:"कृपया ध्यान दें",
+          body:"आपने बताया कि आपने पिछले 5 वर्षों में पहले ही कोई सरकारी योजना ऋण लिया है। ऊपर की अधिकांश योजनाएं उस अवधि में दूसरा ऋण देने की अनुमति नहीं देतीं — लेकिन हम फिर भी प्रशिक्षण, बाज़ार पहुँच में आपकी मदद कर सकते हैं, या यह जांच सकते हैं कि आपने कौन-सी योजना इस्तेमाल की थी, क्योंकि कुछ योजनाएं अपग्रेड ऋण की अनुमति देती हैं।"},
+        fallback:{title:"आइए विस्तार से बात करें", tag:"अगला कदम",
+          body:"आपके उत्तर अभी किसी एक स्पष्ट योजना की ओर इशारा नहीं करते — कोई बात नहीं। हमें संदेश भेजें और हम सीधे आपकी स्थिति पर चर्चा करेंगे।"}
+      }
+    }
+  };
+
+  let LANG = 'en';
+  const state = { experience:null, active:null, challenges:new Set(), need:null, category:null, gender:null, docs:new Set(), prior_loan:null, amount:null };
+  let current = 1;
+
+  const form = document.getElementById('surveyForm');
+  const fieldsets = Array.from(form.querySelectorAll('fieldset'));
+  const resultsStep = document.getElementById('resultsStep');
+  const nextBtn = document.getElementById('nextBtn');
+  const backBtn = document.getElementById('backBtn');
+  const submitNote = document.getElementById('submitNote');
+  const threadEl = document.getElementById('thread');
+  const stepLabel = document.getElementById('stepLabel');
+
+  const GROUP_KEYS = ['experience','active','challenges','need','category','gender','docs','prior_loan','amount'];
+  const GROUP_VALUES = {
+    experience:['new','1-5','5-15','15+'],
+    active:['yes','reduced','no'],
+    challenges:['displaced','tools','capital','training','market','none'],
+    need:['tools_grant','working_capital','setup_unit','training_market'],
+    category:['general','sc_st','obc','minority','pwd','ex_servicemen'],
+    gender:['woman','man','other'],
+    docs:['aadhaar','bank','pehchan'],
+    prior_loan:['no','yes','unsure'],
+    amount:['under50k','50k-2l','2l-5l','5l-10l','10l+']
+  };
+
+  function buildThread(){
+    threadEl.innerHTML = '';
+    for(let i=1;i<=5;i++){
+      const dot = document.createElement('div');
+      dot.className = 'dot'; dot.textContent = i; dot.id = 'dot'+i;
+      threadEl.appendChild(dot);
+      if(i<5){ const seg=document.createElement('div'); seg.className='seg'; seg.id='seg'+i; threadEl.appendChild(seg); }
+    }
+  }
+  buildThread();
+
+  function updateThread(){
+    for(let i=1;i<=5;i++){
+      const dot = document.getElementById('dot'+i);
+      dot.classList.remove('active','complete');
+      if(i < current) dot.classList.add('complete');
+      else if(i === current) dot.classList.add('active');
+    }
+    for(let i=1;i<5;i++){ document.getElementById('seg'+i).classList.toggle('done', i < current); }
+    stepLabel.textContent = current<=5 ? T[LANG].stepOf(current) : T[LANG].resultStepLabel;
+  }
+
+  function buildChoiceGroup(container, key){
+    const multi = container.dataset.multi === 'true';
+    const labels = T[LANG][key];
+    const values = GROUP_VALUES[key];
+    container.innerHTML = '';
+    labels.forEach((label, idx)=>{
+      const val = values[idx];
+      const div = document.createElement('div');
+      div.className = 'choice';
+      div.dataset.value = val;
+      div.textContent = label;
+      div.setAttribute('tabindex','0');
+      div.setAttribute('role','button');
+      const isSelected = multi ? state[key].has(val) : state[key] === val;
+      if(isSelected) div.classList.add('selected', multi?'':'terra');
+      const select = ()=>{
+        if(multi){
+          const set = state[key];
+          if(val === 'none'){
+            set.clear();
+            container.querySelectorAll('.choice').forEach(c=>c.classList.remove('selected'));
+            set.add('none'); div.classList.add('selected');
+            return;
+          }
+          set.delete('none');
+          container.querySelector('[data-value="none"]')?.classList.remove('selected');
+          if(set.has(val)){ set.delete(val); div.classList.remove('selected'); }
+          else{ set.add(val); div.classList.add('selected'); }
+        } else {
+          container.querySelectorAll('.choice').forEach(c=>c.classList.remove('selected','terra'));
+          div.classList.add('selected','terra');
+          state[key] = val;
+        }
+        refreshCard();
+      };
+      div.addEventListener('click', select);
+      div.addEventListener('keydown', e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); select(); }});
+      container.appendChild(div);
+    });
+  }
+
+  function buildCraftSelect(){
+    const sel = document.getElementById('craft');
+    const currentVal = sel.value;
+    sel.innerHTML = '';
+    const optPlaceholder = document.createElement('option');
+    optPlaceholder.value=''; optPlaceholder.textContent = T[LANG].craftPlaceholder;
+    sel.appendChild(optPlaceholder);
+    T[LANG].crafts.forEach((label,idx)=>{
+      const opt = document.createElement('option');
+      opt.value = idx === T[LANG].crafts.length-1 ? 'other' : label;
+      opt.textContent = label;
+      sel.appendChild(opt);
+    });
+    if(currentVal) sel.value = currentVal;
+  }
+
+  function setText(id, text){ const el = document.getElementById(id); if(el) el.textContent = text; }
+  function setPlaceholder(id, text){ const el = document.getElementById(id); if(el) el.placeholder = text; }
+
+  function applyLanguage(){
+    document.documentElement.lang = LANG === 'hi' ? 'hi' : 'en';
+    document.body.setAttribute(LANG === 'hi' ? 'lang-hi' : 'lang-en', '');
+    if(LANG==='hi') document.body.setAttribute('lang-hi',''); else document.body.removeAttribute('lang-hi');
+
+    document.getElementById('langEnBtn').classList.toggle('active', LANG==='en');
+    document.getElementById('langHiBtn').classList.toggle('active', LANG==='hi');
+
+    const t = T[LANG];
+    setText('topNote', t.topNote);
+    document.getElementById('titleH1').innerHTML = `${t.h1_pre}<em>${t.h1_em}</em>${t.h1_post}`;
+    setText('titleSub', t.sub);
+
+    setText('legend1', t.legend1); setText('hint1', t.hint1);
+    setText('labelName', t.labelName); setPlaceholder('name', t.phName);
+    setText('labelAge', t.labelAge); setPlaceholder('age', t.phAge);
+    setText('labelPhone', t.labelPhone); setPlaceholder('phone', t.phPhone);
+    setText('labelDistrict', t.labelDistrict); setPlaceholder('district', t.phDistrict);
+    setText('labelState', t.labelState); setPlaceholder('state', t.phState);
+
+    setText('legend2', t.legend2); setText('hint2', t.hint2);
+    setText('labelCraft', t.labelCraft);
+    setText('labelExperience', t.labelExperience);
+    setText('labelActive', t.labelActive);
+    buildCraftSelect();
+
+    setText('legend3', t.legend3); setText('hint3', t.hint3);
+    setText('labelChallenges', t.labelChallenges);
+    setText('labelNeed', t.labelNeed);
+
+    setText('legend4', t.legend4); setText('hint4', t.hint4);
+    setText('labelCategory', t.labelCategory);
+    setText('labelGender', t.labelGender);
+    setText('labelDocs', t.labelDocs);
+    setText('labelPriorLoan', t.labelPriorLoan);
+
+    setText('legend5', t.legend5); setText('hint5', t.hint5);
+    setText('labelAmount', t.labelAmount);
+    setText('labelNotes', t.labelNotes); setPlaceholder('notes', t.phNotes);
+
+    setText('backBtn', t.backBtn);
+    setText('submitNote', t.submitNote);
+    setText('emailResultsBtn', t.emailResultsBtn);
+
+    setText('cardEyebrow', t.cardEyebrow); setText('cardOrg', t.cardOrg);
+    setText('kName', t.kName); setText('kCraft', t.kCraft); setText('kLoc', t.kLoc); setText('kAmount', t.kAmount);
+    setText('cardRefLabel', t.cardRefLabel);
+    setText('cardCaption', t.cardCaption);
+
+    GROUP_KEYS.forEach(key=>{
+      const container = form.querySelector(`[data-group="${key}"]`);
+      if(container) buildChoiceGroup(container, key);
+    });
+
+    updateThread();
+    refreshCard();
+    nextBtn.textContent = current === 5 ? t.seeMatches : t.continueBtn;
+    if(current === 6) renderResults();
+  }
+
+  document.getElementById('langEnBtn').addEventListener('click', ()=>{ if(LANG!=='en'){ LANG='en'; applyLanguage(); }});
+  document.getElementById('langHiBtn').addEventListener('click', ()=>{ if(LANG!=='hi'){ LANG='hi'; applyLanguage(); }});
+
+  document.getElementById('name').addEventListener('input', refreshCard);
+  document.getElementById('district').addEventListener('input', refreshCard);
+  document.getElementById('state').addEventListener('input', refreshCard);
+  document.getElementById('craft').addEventListener('change', refreshCard);
+
+  function refreshCard(){
+    const name = document.getElementById('name').value.trim();
+    const craftEl = document.getElementById('craft');
+    const craftLabel = craftEl.options[craftEl.selectedIndex] ? craftEl.options[craftEl.selectedIndex].textContent : '';
+    const district = document.getElementById('district').value.trim();
+    const stateName = document.getElementById('state').value.trim();
+    setCardField('cName', name);
+    setCardField('cCraft', craftEl.value ? craftLabel : '');
+    setCardField('cLoc', [district, stateName].filter(Boolean).join(', '));
+    const amountIdx = GROUP_VALUES.amount.indexOf(state.amount);
+    setCardField('cAmount', amountIdx>=0 ? T[LANG].amount[amountIdx] : '');
+    document.getElementById('cardDate').textContent = new Date().toLocaleDateString(LANG==='hi'?'hi-IN':'en-IN',{day:'2-digit',month:'short',year:'numeric'});
+    document.getElementById('cardStatus').textContent = current > 5 ? T[LANG].cardStatusMatched : T[LANG].cardStatusProgress;
+  }
+
+  function setCardField(id, val){
+    const el = document.getElementById(id);
+    if(val){ el.textContent = val; el.classList.remove('placeholder'); }
+    else { el.textContent = '—'; el.classList.add('placeholder'); }
+  }
+
+  function validateStep(step){
+    if(step===1){
+      const name = document.getElementById('name').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      return name.length>1 && phone.length>=8;
+    }
+    if(step===2) return document.getElementById('craft').value && state.experience && state.active;
+    if(step===3) return state.challenges.size>0 && state.need;
+    if(step===4) return state.category && state.gender && state.prior_loan;
+    if(step===5) return !!state.amount;
+    return true;
+  }
+
+  function goToStep(step){
+    fieldsets.forEach(fs=>{ fs.hidden = Number(fs.dataset.step) !== step; });
+    resultsStep.hidden = step !== 6;
+    current = step;
+    updateThread();
+    refreshCard();
+    backBtn.disabled = step === 1;
+    if(step === 6){
+      nextBtn.hidden = true; backBtn.hidden = true;
+      renderResults();
+      submitNote.hidden = false;
+    } else {
+      nextBtn.hidden = false; backBtn.hidden = false;
+      nextBtn.textContent = step === 5 ? T[LANG].seeMatches : T[LANG].continueBtn;
+      submitNote.hidden = true;
+    }
+    window.scrollTo({top: document.querySelector('.title-block').offsetTop - 10, behavior:'smooth'});
+  }
+
+  nextBtn.addEventListener('click', ()=>{
+    if(!validateStep(current)){ alert(T[LANG].alertMsg); return; }
+    goToStep(current+1);
+  });
+  backBtn.addEventListener('click', ()=> goToStep(Math.max(1,current-1)));
+
+  document.getElementById('emailResultsBtn').addEventListener('click', ()=>{
+    const t = T[LANG];
+    const name = document.getElementById('name').value.trim();
+    const age = document.getElementById('age').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const district = document.getElementById('district').value.trim();
+    const stateName = document.getElementById('state').value.trim();
+    const notes = document.getElementById('notes').value.trim();
+    const craftEl = document.getElementById('craft');
+    const craftLabel = craftEl.options[craftEl.selectedIndex] ? craftEl.options[craftEl.selectedIndex].textContent : '';
+
+    const labelFor = (key)=>{ const i = GROUP_VALUES[key].indexOf(state[key]); return i>=0 ? t[key][i] : ''; };
+    const multiLabelsFor = (key)=> Array.from(state[key]).map(v=> t[key][GROUP_VALUES[key].indexOf(v)]).filter(Boolean).join(', ');
+    const schemesText = document.getElementById('schemeResults').innerText.trim();
+
+    const lines = [
+      `Name: ${name}`,
+      `Age: ${age || '—'}`,
+      `Phone: ${phone}`,
+      `Village/Town/City: ${district}`,
+      `State: ${stateName}`,
+      `Craft: ${craftLabel}`,
+      `Experience: ${labelFor('experience')}`,
+      `Currently active: ${labelFor('active')}`,
+      `Challenges: ${multiLabelsFor('challenges')}`,
+      `Biggest need: ${labelFor('need')}`,
+      `Category: ${labelFor('category')}`,
+      `Gender: ${labelFor('gender')}`,
+      `Documents already held: ${multiLabelsFor('docs')}`,
+      `Prior government loan (5 yrs): ${labelFor('prior_loan')}`,
+      `Funding amount sought: ${labelFor('amount')}`,
+      `Notes: ${notes || '—'}`,
+      '',
+      'Recommended schemes:',
+      schemesText,
+    ].join('\n');
+
+    const subject = encodeURIComponent(`Karigaar Circle survey — ${name || 'New artisan'}`);
+    const body = encodeURIComponent(lines);
+    window.location.href = `mailto:kynac06@gmail.com?subject=${subject}&body=${body}`;
+  });
+
+  function renderResults(){
+    const t = T[LANG];
+    const el = document.getElementById('schemeResults');
+    const name = document.getElementById('name').value.trim();
+    document.getElementById('resultName').textContent = name ? `${t.resultNamePrefix} ${name.split(' ')[0]}` : t.resultNamePrefix;
+    document.getElementById('resultSub').textContent = t.resultSub;
+    document.getElementById('disclaimerBox').textContent = t.disclaimer;
+
+    const priorLoan = state.prior_loan === 'yes';
+    const hasPehchan = state.docs.has('pehchan');
+    const wantsUnit = state.need === 'setup_unit';
+    const wantsCapital = state.need === 'working_capital';
+    const wantsTools = state.need === 'tools_grant';
+    const wantsTrainingMarket = state.need === 'training_market';
+    const isWomanOrSCST = state.gender === 'woman' || state.category === 'sc_st';
+    const bigAmount = state.amount === '10l+' || state.amount === '5l-10l';
+    const smallAmount = state.amount === 'under50k' || state.amount === '50k-2l';
+
+    const cardsData = [];
+
+    if(!hasPehchan) cardsData.push({key:'pehchanFirst', secondary:true});
+    if(!priorLoan && (wantsTools || state.challenges.has('tools') || state.challenges.has('displaced'))) cardsData.push({key:'vishwakarma'});
+    if(!priorLoan && wantsUnit) cardsData.push({key:'pmegp'});
+    if(wantsCapital || smallAmount) cardsData.push({key: smallAmount ? 'mudraStrong' : 'mudraGood'});
+    if(isWomanOrSCST && (bigAmount || wantsUnit)) cardsData.push({key:'standup', secondary:true});
+    if(wantsTrainingMarket || state.challenges.has('training') || state.challenges.has('market')) cardsData.push({key:'nhdp', secondary:true});
+    if(priorLoan) cardsData.unshift({key:'priorLoanNote', secondary:true});
+    if(cardsData.length===0) cardsData.push({key:'fallback'});
+
+    el.innerHTML = cardsData.map(c=>{
+      const s = t.schemes[c.key];
+      return `
+      <div class="scheme-card ${c.secondary?'secondary':''}">
+        <h3>${s.title} <span class="fit-tag">${s.tag}</span></h3>
+        <p>${s.body}</p>
+      </div>`;
+    }).join('');
+  }
+
+  LANG = 'en';
+  applyLanguage();
+  goToStep(1);
+})();
+</script>
+</body>
+</html>
